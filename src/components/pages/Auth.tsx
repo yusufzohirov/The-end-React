@@ -1,0 +1,15 @@
+import { getToken } from "@/lib/Token";
+import type { ReactNode } from "react";
+import { Navigate } from "react-router";
+
+function Auth({ children }: { children: ReactNode }) {
+  const token = getToken();
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+}
+
+export default Auth;
